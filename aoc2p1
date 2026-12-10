@@ -1,0 +1,42 @@
+using System;
+
+namespace Aoc2p1
+{
+    internal class Program
+    {
+	static string colorinput = File.ReadAllText("input.txt");
+	static char[] waypoints = colorinput.ToCharArray();
+	static char[] colors = { 'r', 'o', 'y', 'g', 'b', 'v' };
+	static Dictionary<char, int> Dict = new Dictionary<char,int>();
+	static int rainbow = colors.Length;
+
+        static void Main(string[] args)
+        {
+		int totalDistance = 0;
+		char position = colors[0];
+
+		for (int i = 0; i < rainbow; i++)
+		{
+			Dict.Add(colors[i], i);
+		}
+			
+		foreach (char col in waypoints)
+		{
+			try
+			{
+				totalDistance += Distance(position, col);
+				position = col;
+			}
+			catch {}
+		}
+		Console.WriteLine($"Total distance: {totalDistance}");
+        }
+
+	static int Distance(char start, char stop)
+	{
+		if (start == stop)
+			return rainbow;
+		return (Dict[stop] - Dict[start] + rainbow) % rainbow;
+	}
+    }
+}
